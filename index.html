@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninai enterprise data archiving</title>
+<meta name="claude:search" content="Homepage for Ninai, enterprise data archiving by Business Core Solutions. A futuristic scroll story in neon 3D: a carved Yaazhi temple guardian lit by data, glass palm-leaf records, old server racks read as streams of letters, a four-layer architecture tower, a live reconciliation check and seven product screens. Dark, violet and orange light.">
+<meta name="description" content="Moving off a legacy system? Ninai archives what you leave behind: read-only, reconciled on every run, in storage you control.">
+<meta property="og:title" content="Retire the system. Keep the record.">
+<meta property="og:description" content="Ninai, enterprise data archiving by Business Core Solutions.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="theme-color" content="#07060C">
+<link rel="icon" href="assets/brand/ninai-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon-180.png">
+<link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/ninai-colours.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<!-- the opening scene's files, requested together -->
+<link rel="modulepreload" href="js/kit.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="js/callouts.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="js/scene-guardian.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/three.module.min.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/three.core.min.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/BufferGeometryUtils.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/postprocessing/EffectComposer.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/postprocessing/MaskPass.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/postprocessing/OutputPass.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/postprocessing/Pass.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/postprocessing/RenderPass.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/postprocessing/ShaderPass.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/postprocessing/UnrealBloomPass.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/shaders/CopyShader.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/shaders/LuminosityHighPassShader.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="vendor/shaders/OutputShader.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/img/yaazhi.webp" as="image" type="image/webp" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/tex/yaazhi-n.webp" as="image" type="image/webp" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/tex/yaazhi-depth.png" as="image" type="image/png" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/img/temple.webp" as="image" type="image/webp" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/tex/temple-lines.webp" as="image" type="image/webp" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/tex/leaf-text.webp" as="image" type="image/webp" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="assets/fonts/noto-sans-tamil-bold.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#problem">Skip the opening scene</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Ninai, back to top"><img class="logo-white" src="assets/brand/ninai-logo-horizontal-no-tagline-one-colour-white.svg" alt="" width="152" height="65"><img class="logo-colour" src="assets/brand/ninai-logo-horizontal-no-tagline-for-dark-backgrounds.svg" alt="" width="152" height="65"></a>
+  <nav id="menu" aria-label="Main"><a href="#how">How it works</a><a href="#layers">Architecture</a><a href="#proof">Proof</a><a href="#modules">Modules</a></nav>
+  <a class="btn small" href="#contact">Talk to us</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<!-- One canvas sits behind the page. Sections marked .stage let it show through. Copy follows the Executive Deck, slide by slide. -->
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="hero-still" aria-hidden="true"></div>
+
+<main id="top">
+
+<!-- SLIDE 1 -->
+<section class="stage" id="guardian" data-scene="guardian"><div class="pin">
+  <div class="cap hero" data-in="-1" data-out=".09">
+    <h1>Retire the system.<br>Keep the record.</h1>
+    <p class="lead">Moving off a legacy system? Archive what you leave behind. Ninai is Tamil for “to&nbsp;remember”.</p>
+    <p class="acts"><a class="btn" href="#contact">Talk to us</a><a class="btn ghost" href="#how">See how it works</a></p>
+  </div>
+  <div class="cap" data-in=".16" data-out=".36"><h2>Closed history stays behind.</h2><p>Postings, orders, invoices, master data and attached documents, all sitting inside the old system.</p></div>
+  <div class="cap" data-in=".45" data-out=".59"><h2>Ninai reads it out.</h2><p>Read-only. Nothing is installed on the source, and nothing is thrown away.</p></div>
+  <div class="cap" data-in=".62" data-out=".75"><h2>One bound, ordered archive.</h2><p>Like an olaichuvadi, the palm-leaf manuscript: written once, tied with a cord and kept for centuries.</p></div>
+  <div class="cap" data-in=".79" data-out="2"><h2>Open any record, years later.</h2><p>Long after the source system has gone, the invoice is still there. Teams open it in a browser, read-only, and every look is logged.</p></div>
+  <div class="cap glass float" data-in=".88" data-out="2" data-decode>
+    <div class="top"><b>Archive Data &amp; Files Viewer</b><span class="ro">Read only</span></div>
+    <dl><div><dt>Customer invoice</dt><dd data-d>INV-2015-0428</dd></div><div><dt>Date</dt><dd data-d>15 June 2015</dd></div><div><dt>Purchase order</dt><dd data-d>PO-2015-1283</dd></div><div><dt>Total</dt><dd data-d>EUR 12,450.00</dd></div></dl>
+    <small>Sample record</small>
+  </div>
+  <p class="hint" id="hint">Scroll</p>
+</div></section>
+
+<!-- SLIDE 2 -->
+<section class="dark" id="problem"><div class="wrap">
+  <h2 class="big">The system is finished.<br>The record isn’t.</h2>
+  <p class="lead">Auditors, tax offices, lawyers and customers will still ask for it. Every usual answer costs you.</p>
+  <div class="answers">
+    <article><canvas data-anim="drain" aria-hidden="true"></canvas><h3>Keep it running</h3><p>Licences, infrastructure, patches and scarce skills, all to look up an old invoice.</p></article>
+    <article><canvas data-anim="jam" aria-hidden="true"></canvas><h3>Migrate all of it</h3><p>More data to cleanse, load, reconcile and test. More risk at cut-over.</p></article>
+    <article><canvas data-anim="refuse" aria-hidden="true"></canvas><h3>Delete it</h3><p>Not an option where tax, audit or legal rules say you must keep it.</p></article>
+  </div>
+
+  <!-- SLIDE 3, without the vendor dates -->
+  <div class="dates" id="dates">
+    <h2 class="mid">Decide now what moves, what gets archived, and what gets switched off</h2>
+    <p class="lead">Some history has to live in the new system. The rest only needs to stay readable.</p>
+    <div class="line"><div class="cordline" id="dateCord"></div>
+      <ol>
+        <li style="--at:0%"><b>Move</b><span>Only the data the new system needs.</span></li>
+        <li style="--at:36%"><b>Archive</b><span>Closed history you must keep: postings, orders, invoices, master data and attached documents.</span></li>
+        <li style="--at:72%"><b>Switch off</b><span>The old system, once its history is archived and reconciled.</span></li>
+      </ol></div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <h2 class="mid">Archive it, then switch the old system off</h2>
+  <!-- four questions as four leaves; they land one by one, the answers decode, then the cords tie them -->
+  <table class="compare" role="table">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader"><canvas data-anim="stay" aria-hidden="true"></canvas><span>Keep it running</span></th><th scope="col" role="columnheader"><canvas data-anim="move" aria-hidden="true"></canvas><span>Migrate everything</span></th><th scope="col" role="columnheader" class="us"><canvas data-anim="bind" aria-hidden="true"></canvas><span>Archive with Ninai</span></th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row" style="--i:0"><th scope="row" role="rowheader">Old system off?</th><td role="cell" data-l="Keep it running"><span data-d>No</span></td><td role="cell" data-l="Migrate everything"><span data-d>After cut-over</span></td><td role="cell" data-l="Archive with Ninai" class="us"><span data-d>Once archived and reconciled</span></td></tr>
+      <tr role="row" style="--i:1"><th scope="row" role="rowheader">Old running cost</th><td role="cell" data-l="Keep it running"><span data-d>Continues</span></td><td role="cell" data-l="Migrate everything"><span data-d>Ends after cut-over</span></td><td role="cell" data-l="Archive with Ninai" class="us"><span data-d>Ends at retirement</span></td></tr>
+      <tr role="row" style="--i:2"><th scope="row" role="rowheader">New system project</th><td role="cell" data-l="Keep it running"><span data-d>Old estate to patch and secure</span></td><td role="cell" data-l="Migrate everything"><span data-d>More to cleanse, load and test</span></td><td role="cell" data-l="Archive with Ninai" class="us"><span data-d>Only the data you need</span></td></tr>
+      <tr role="row" style="--i:3"><th scope="row" role="rowheader">Audit evidence</th><td role="cell" data-l="Keep it running"><span data-d>Whatever it logs</span></td><td role="cell" data-l="Migrate everything"><span data-d>One reconciliation</span></td><td role="cell" data-l="Archive with Ninai" class="us"><span data-d>Every run, every access</span></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- SLIDE 5 -->
+<section class="stage" id="how" data-scene="workflow"><div class="pin">
+  <ol class="steps">
+    <li class="cap" data-in="-1" data-out=".36"><h2>Extract</h2><p>History is read out of the source, read-only. Nothing is installed on it.</p></li>
+    <li class="cap" data-in=".40" data-out=".67"><h2>Archive</h2><p>Records and documents go into storage you control, written once. One archive for each retired system.</p></li>
+    <li class="cap" data-in=".71" data-out="2"><h2>Retire</h2><p>Switch the old system off. Teams keep its history in a browser.</p></li>
+  </ol>
+  <div class="runs" id="runs" aria-hidden="true"><b>Extraction runs</b><div><span>ERP</span><i><u></u></i><em></em></div><div><span>CRM</span><i><u></u></i><em></em></div><div><span>Finance</span><i><u></u></i><em></em></div></div>
+</div></section>
+
+<!-- SLIDE 6 -->
+<section class="stage" id="layers" data-scene="temple"><div class="pin"><div class="tiers">
+  <svg aria-hidden="true"></svg>
+  <div class="thead"><h2>Four layers. <br>The archive is yours.</h2>
+  <p>Data moves one way: out of the source, read-only, into storage you own.</p></div>
+  <ol id="tierList">
+    <li class="crown"><button type="button"><b>Ninai application</b><span>On SAP BTP, AWS or Azure. Single <nobr>sign-on</nobr>, every access logged.</span></button></li>
+    <li><button type="button"><b>Archive layer</b><span>One database per retired system, WORM documents (write once, read many), and the Ninai repository of mappings, screens, rules and the log.</span></button></li>
+    <li><button type="button"><b>Extraction layer</b><span>Extract data in phases, split large tables into smaller chunks and process through ETL tools. Reconciled every run.</span></button></li>
+    <li><button type="button"><b>Source systems</b><span>SAP ECC, SRM, Oracle, SQL Server, any API system, any JDBC database. No agent on the source.</span></button></li>
+  </ol>
+  <!-- layer names on the finished tower, phones only -->
+  <div class="tags" aria-hidden="true"><span>Source systems</span><span>Extraction layer</span><span>Archive layer</span><span>Ninai application</span></div>
+</div></div></section>
+
+<!-- SLIDE 7 -->
+<section class="dark" id="proof"><div class="wrap">
+  <h2 class="big">You find out on the run,<br>not in the audit.</h2>
+  <p class="lead">Every extraction run is checked against the source, three ways, while gaps can be fixed. Try it: take a row out of the archive, then run the check.</p>
+  <div class="glass check" id="check">
+    <div class="sys"><h3>Source</h3><table><thead><tr><th>Document</th><th>Posted</th><th class="n">EUR</th></tr></thead><tbody id="src"></tbody></table></div>
+    <div class="ties" aria-live="polite">
+      <div class="tie" data-t="rows"><b>Row counts</b><svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path/></svg><span></span></div>
+      <div class="tie" data-t="total"><b>Control totals</b><svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path/></svg><span></span></div>
+      <div class="tie" data-t="digest"><b>Digests</b><svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path/></svg><span></span></div>
+    </div>
+    <div class="sys arch"><h3>Archive</h3><table><thead><tr><th>Document</th><th>Posted</th><th class="n">EUR</th></tr></thead><tbody id="arc"></tbody></table></div>
+    <div class="verdict"><p id="verdict" aria-live="polite">Not checked yet.</p><button class="btn" type="button" id="run">Run the check</button></div>
+  </div>
+  <p class="fine">Sample data. The comparison runs live in your browser.</p>
+  <ul class="facts"><li><b>Large tables</b>Parallel, streamed or staged runs.</li><li><b>No repeat work</b>Paging skips what is already archived.</li><li><b>Fixed for good</b>Write once, read many. No later edits.</li></ul>
+</div></section>
+
+<!-- SLIDE 8 -->
+<section class="dark" id="modules"><div class="wrap">
+  <h2 class="big">Seven modules: three you set up once, four your teams use every day</h2>
+  <p class="lead">All of them run in the browser, behind single sign-on. Choose a leaf.</p>
+  <div class="explorer">
+    <div class="leaves" role="tablist" aria-label="Ninai modules" aria-orientation="vertical" id="leaves">
+      <p>Set up once</p>
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true" style="--a:-36deg"><span>Data Model Mapping</span></button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" style="--a:-25deg"><span>Screen Builder</span></button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" style="--a:-14deg"><span>Retention &amp; Legal Hold</span></button>
+      <p>Used every day</p>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" style="--a:1deg"><span>Archive Data &amp; Files Viewer</span></button><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" style="--a:12deg"><span>Query &amp; Report Builder</span></button><button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1" style="--a:23deg"><span>Access &amp; Audit</span></button><button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1" style="--a:34deg"><span>Change Request Management</span></button>
+      <svg viewBox="0 0 96 120" aria-hidden="true"><path class="v" d="M48 60C40 42 24 44 13 60C5 72 13 88 4 106"/><path class="o" d="M48 60C40 77 24 75 13 60C9 74 22 90 15 112"/></svg>
+    </div>
+    <div class="panels">
+      <article role="tabpanel" id="p0" aria-labelledby="t0"><h3>Legacy tables in terms your teams know.</h3><div class="glass"><div class="top"><b>Data Model Mapping</b><span>ERP</span></div><div class="map" id="map"></div><small>Sample mapping</small></div></article>
+      <article role="tabpanel" id="p1" aria-labelledby="t1" hidden><h3>Familiar screens, recreated.</h3><div class="glass"><div class="top"><b>Display document</b><span class="ro">Read only</span></div><div class="fields"><label>Document number<output data-d>JRN-2015-0417</output></label><label>Company<output data-d>1000</output></label><label>Fiscal year<output data-d>2015</output></label><label>Document date<output data-d>15.06.2015</output></label><label>Posting date<output data-d>30.06.2015</output></label><label>Reference<output data-d>INV-2015-0428</output></label></div><table><thead><tr><th>Item</th><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody><tr><td>001</td><td>Customer</td><td class="n" data-d>12,450.00</td><td class="n"></td></tr><tr><td>002</td><td>Revenue, equipment</td><td class="n"></td><td class="n" data-d>9,500.00</td></tr><tr><td>003</td><td>Revenue, services</td><td class="n"></td><td class="n" data-d>2,950.00</td></tr></tbody></table><small>Sample screen</small></div></article>
+      <article role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>How long to keep it, and when to freeze it.</h3><div class="glass"><div class="top"><b>Retention &amp; Legal Hold</b><span>ERP</span></div><div class="holds" id="holds"></div><small>Sample rules. Your own policy sets the years.</small></div></article>
+      <article role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Read-only records and documents.</h3><div class="glass"><div class="top"><b>Archive Data &amp; Files Viewer</b><span class="ro">Read only</span></div><div class="view"><ul id="records"></ul><div id="rec" aria-live="polite"></div></div><small>Sample records. Each one you open is added to Access &amp; Audit.</small></div></article>
+      <article role="tabpanel" id="p4" aria-labelledby="t4" hidden><h3>Reports on demand, archive-wide.</h3><div class="glass"><div class="top"><b>Query &amp; Report Builder</b><span>ERP</span></div><div class="query"><div class="filters" id="filters"></div><table><thead><tr><th>Document</th><th>Customer</th><th>Year</th><th class="n">EUR</th></tr></thead><tbody id="qrows"></tbody></table><p class="qsum" id="qsum" aria-live="polite"></p></div><small>Sample data. The filters work.</small></div></article>
+      <article role="tabpanel" id="p5" aria-labelledby="t5" hidden><h3>Who sees what, and a log of every look.</h3><div class="glass"><div class="top"><b>Access log</b><span>All archives</span></div><table class="logt"><thead><tr><th>When</th><th>Who</th><th>Opened</th></tr></thead><tbody id="log"></tbody></table><small>Sample entries, plus your own visits on this page.</small></div></article>
+      <article role="tabpanel" id="p6" aria-labelledby="t6" hidden><h3>Every change request, traced from owner to release.</h3><div class="glass"><div class="top"><b>Change Request Management</b><span data-d>CR-2019-0844</span></div><div class="chain"><div><b>Who owned it?</b><p>The person behind the request.</p><span data-d>Raised 04.03.2019</span></div><div><b>Who approved it?</b><p>The sign-off behind the change.</p><span data-d>Approved 11.03.2019</span></div><div><b>Where was it released?</b><p>The systems it landed in.</p><span data-d>Test, then production</span></div></div><small>Sample request</small></div></article>
+    </div>
+  </div>
+</div></section>
+
+<!-- SLIDE 10 -->
+<section class="dark face-sec" id="auditor">
+  <img class="facebg" src="assets/img/guardian-face.webp" alt="The Gaja Yaazhi, a carved temple guardian, with light running through its carving" loading="lazy">
+  <div class="wrap"><h2 class="big">What you can show an auditor</h2>
+    <dl class="four"><div><dt>Readable</dt><dd>In screens your teams recognise.</dd></div><div><dt>Complete</dt><dd>Reconciled on every run.</dd></div><div><dt>Unalterable</dt><dd>Written once. No later edits.</dd></div><div><dt>Auditable</dt><dd>Every access logged.</dd></div></dl>
+    <dl class="ways"><div><dt>Direct access</dt><dd>Read-only, in the viewer</dd></div><div><dt>Reports</dt><dd>Built and run on demand</dd></div><div><dt>Export</dt><dd>Machine-readable formats</dd></div></dl></div>
+</section>
+
+<!-- SLIDE 12 -->
+<section class="stage end" id="contact" data-scene="end"><div class="pin"><div class="cap on">
+  <h2>Which system are you switching off next?</h2>
+  <p>Let’s work out what needs keeping, who needs access, and what retiring it takes.</p>
+  <p class="acts"><a class="btn" href="mailto:hello@businesscoresolutions.com">Email us</a><button class="btn ghost" type="button" id="copy">Copy address</button></p>
+  <p class="mail">hello@businesscoresolutions.com</p>
+</div></div></section>
+
+<!-- Where the ball comes from. Sources are kept in content/ninai-facts.md -->
+<section class="dark origin" id="origin"><div class="wrap">
+  <div class="orb" role="img" aria-label="Close view of the Ninai Yaazhi with the ball in its mouth"></div>
+  <div>
+    <h2 class="big">Inspired by a real temple carving</h2>
+    <p class="lead">At the Nambi temple in Thirukurungudi, Tamil Nadu, among others, a loose stone ball rolls inside the mouth of the Yaazhi, the stone guardian.</p>
+    <p class="why">That carving inspired the guardian you see on this page.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="assets/brand/ninai-logo-horizontal-for-dark-backgrounds.svg" alt="Ninai by Business Core Solutions" width="260" height="111">
+  <nav aria-label="Footer"><a href="#how">How it works</a><a href="#layers">Architecture</a><a href="#proof">Proof</a><a href="#modules">Modules</a><a href="#contact">Talk to us</a></nav>
+  <p>© 2026 Business Core Solutions</p>
+</div></footer>
+
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="js/demos.js"></script><script type="module" src="js/main.js"></script>
+</body>
+</html>

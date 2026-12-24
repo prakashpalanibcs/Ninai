@@ -1,0 +1,23 @@
+:root {
+  --ninai-cord-violet: #8A2BE2;  /* Start of the cord. What is kept. */
+  --ninai-cord-rose: #D9468F;  /* Middle of the cord gradient. */
+  --ninai-cord-orange: #FA813E;  /* End of the cord. What comes back. Accent and calls to action. */
+  --ninai-leaf-light: #FFD98F;  /* Leaf gradient, top left. */
+  --ninai-leaf-deep: #F2A84A;  /* Leaf gradient, bottom right. */
+  --ninai-script-ink: #7A4518;  /* Incised script lines on the leaves. */
+  --ninai-stack-violet: #B866F2;  /* Leaves behind the left bundle. */
+  --ninai-stack-violet-deep: #9A3FE0;  /* Second leaf behind the left bundle. */
+  --ninai-stack-orange: #FA9A4E;  /* Leaves behind the right bundle. */
+  --ninai-stack-orange-deep: #F07F34;  /* Second leaf behind the right bundle. */
+  --ninai-night-violet: #1A0B2E;  /* App icon and hero backgrounds. */
+  --ninai-deep-violet: #47287D;  /* Brand panels; background for the white logo. */
+  --ninai-ink-black: #0B0B0F;  /* Dark page backgrounds. */
+  --ninai-ink: #14131C;  /* Wordmark and text on light backgrounds. */
+  --ninai-mist: #B5B2C9;  /* Tagline and secondary text on dark. */
+  --ninai-slate: #5C5779;  /* Tagline and secondary text on light. */
+  --ninai-paper: #F7F5F0;  /* Light page backgrounds. */
+  --ninai-white: #FFFFFF;  /* Wordmark on dark; white logo. */
+  --ninai-cord-gradient: linear-gradient(135deg, #8A2BE2 0%, #D9468F 50%, #FA813E 100%);
+  --ninai-leaf-gradient: linear-gradient(135deg, #FFD98F 0%, #F2A84A 100%);
+  --ninai-font: "Montserrat", Arial, sans-serif;
+}
