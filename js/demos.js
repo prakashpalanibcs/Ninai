@@ -78,5 +78,23 @@
   for (const [key, label, opts] of [['type', 'Type', ['All', 'Invoices', 'Credit notes']], ['year', 'Year', ['All', '2014', '2015', '2016']]]) { fbox.append(el('span', '', label)); for (const o of opts) { const b = btn(o, () => { f[key] = o; query(); }); b.dataset.k = key; b.dataset.o = o; fbox.append(b); } }
   function query() { $$('button', fbox).forEach(b => b.setAttribute('aria-pressed', f[b.dataset.k] === b.dataset.o)); const r = DATA.filter(d => (f.type === 'All' || d[0].startsWith(f.type === 'Invoices' ? 'INV' : 'CRN')) && (f.year === 'All' || d[2] === +f.year)), body = $('#qrows'); body.textContent = ''; for (const d of r) { const t = el('tr'); t.append(el('td', '', d[0]), el('td', '', d[1]), el('td', '', d[2]), el('td', 'n', money(d[3]))); body.append(t); } $('#qsum').textContent = r.length ? `${r.length} ${r.length === 1 ? 'document' : 'documents'}, EUR ${money(r.reduce((s, d) => s + d[3], 0))}` : 'No documents match. Try another year.'; }
   query();
+  // ---------- the auditor: one invoice, four proofs, three ways to hand it over ----------
+  if (!calm) {
+    const sec = $('#auditor'), claims = $$('.four div', sec), proof = $('.proof', sec), fields = $$('[data-raw]', sec), ev = $$('.ev>*', sec), ways = $('.ways', sec), sum = $('.sum', sec), total = $('dd', sum), body = $('.e4 tbody', sec), AT = [.14, .32, .49, .66, .83]; let at = -1, was = null, late = [], queued = false;
+    // the three checks run on the same sample rows as the reconciliation above
+    [['Row counts', 'rows'], ['Control totals', 'total'], ['Digests', 'digest']].forEach(([n, k], i) => { const p = el('p'), l = el('i'), v = tests[k](ROWS); l.style.setProperty('--t', .2 + i * .4 + 's'); p.append(el('b', '', n), el('span', '', v), l, el('span', '', v)); $('.e2', sec).append(p); });
+    const raw = on => { proof.classList.toggle('raw', on); fields.forEach(e => { clearInterval(e._t); e.dataset.v ??= e.textContent; e.textContent = on ? e.dataset.raw : e.dataset.v; }); };
+    const after = (ms, f) => late.push(setTimeout(f, ms));
+    function show(n) { // 0 raw, 1 to 4 the claims, 5 the ways out
+      const from = at; at = n; late.forEach(clearTimeout); late = []; sum.classList.remove('deny');
+      claims.forEach((c, i) => { c.classList.toggle('now', i === Math.min(n, 4) - 1); c.classList.toggle('done', i < Math.min(n, 4) - 1 || n === 5); });
+      ev.forEach((e, i) => e.classList.toggle('on', i === Math.min(n, 4) - 1)); ways.classList.toggle('on', n === 5); sec.style.setProperty('--w', n === 5 ? ways.offsetHeight + 22 + 'px' : '0px'); sec.style.setProperty('--c', proof.offsetHeight + 22 + 'px'); sec.style.setProperty('--f', Math.max(0, Math.min(n, 4) - 1) / 3);
+      raw(n === 0); if (n === 1 && from === 0) decode(proof);
+      if (n === 3) { after(450, () => { total.textContent = 'EUR 14,450.00'; sum.classList.add('deny'); }); after(1500, () => { total.textContent = total.dataset.v; sum.classList.remove('deny'); }); }
+      if (n === 4) { body.textContent = ''; [['Today, ' + clock().slice(0, 5), 'You', 'INV-2015-0428'], ['Yesterday, 11:42', 'Finance', 'INV-2015-0428'], [ago(3) + ', 16:20', 'Legal', 'INV-2015-0428']].forEach((x, i) => { const r = el('tr', i ? '' : 'me'); r.append(...x.map(t => el('td', '', t))); body.append(r); }); }
+    }
+    function move() { queued = false; const b = sec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -b.top / (b.height - innerHeight))); if (p === was) return; was = p; const o = Math.max(0, Math.min(1, (p - .02) / .09)); sec.style.setProperty('--o', (o * o * (3 - 2 * o)).toFixed(4)); const n = AT.filter(a => p >= a).length; if (n !== at) show(n); }
+    sec.classList.add('flow'); move(); const ask = () => { if (!queued) { queued = true; requestAnimationFrame(move); } }; addEventListener('scroll', ask, { passive: true }); let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; at = -1; } was = null; ask(); });
+  }
   $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('hello@businesscoresolutions.com'); b.textContent = 'Address copied'; } catch { b.textContent = 'Select it below'; } setTimeout(() => { b.textContent = 'Copy address'; }, 2200); });
 }
